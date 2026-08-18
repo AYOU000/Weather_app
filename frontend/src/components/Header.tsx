@@ -13,7 +13,6 @@ export default function Header({ triggerExport }: HeaderProps) {
       <Toolbar sx={{ justifyContent: "space-between" }}>
         <Stack direction="row" spacing={2} alignItems="center">
           <CloudIcon/>
-          
           <Box>
             <Typography variant="subtitle1" fontWeight={700} lineHeight={1.2}>Weather  app</Typography>
           </Box>

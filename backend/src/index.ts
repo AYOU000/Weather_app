@@ -18,16 +18,13 @@ app.use(
   })
 );
 
-// Connect to MongoDB
 mongoose
   .connect(MONGODB_URI)
   .then(() => console.log("Connected to MongoDB successfully."))
   .catch((err) => console.error("MongoDB connection error:", err));
 
-// Register API Routes
 app.use("/api/v1", weatherRoutes);
 
-// Health Check Endpoint
 app.get("/health", (req: Request, res: Response) => {
   res.json({
     status: "ok",
@@ -38,5 +35,5 @@ app.get("/health", (req: Request, res: Response) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`?? Server is running on http://localhost:${PORT}`);
+  console.log(`Server is running on http://localhost:${PORT}`);
 });
