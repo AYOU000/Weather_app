@@ -51,15 +51,21 @@ export async function geocodeLocation(query: string): Promise<GeocodeResult> {
   };
 }
 
-export async function fetchWeather(lat: number, lon: number) {
-  const params = {
+export async function fetchWeather(lat: number, lon: number, startDate?: string, endDate?: string) {
+  const params: any = {
     latitude: lat,
     longitude: lon,
     current: ["temperature_2m", "relative_humidity_2m", "apparent_temperature", "weather_code", "wind_speed_10m"],
     daily: ["weather_code", "temperature_2m_max", "temperature_2m_min", "precipitation_probability_max"],
     timezone: "auto",
-    forecast_days: 7,
   };
+
+  if (startDate && endDate) {
+    params.start_date = startDate;
+    params.end_date = endDate;
+  } else {
+    params.forecast_days = 7;
+  }
 
   const res = await axios.get(FORECAST_URL, { params });
   return res.data;
@@ -87,11 +93,11 @@ export async function fetchYouTubeMedia(locationName: string) {
   }
 }
 
-export async function fetchAggregatedData(query: string) {
+export async function fetchAggregatedData(query: string, startDate?: string, endDate?: string) {
   const geo = await geocodeLocation(query);
 
   const [weatherData, mediaData] = await Promise.all([
-    fetchWeather(geo.latitude, geo.longitude),
+    fetchWeather(geo.latitude, geo.longitude, startDate, endDate),
     fetchYouTubeMedia(geo.displayName),
   ]);
 
