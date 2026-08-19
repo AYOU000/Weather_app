@@ -3,27 +3,25 @@ import mongoose, { Schema, Document } from "mongoose";
 export interface IWeatherRequest extends Document {
   queryRaw: string;
   queryType: "city" | "zip" | "gps";
-  startDate?: string;
-  endDate?: string;
-  weatherPayload?: Record<string, any>;
-  mediaPayload?: Record<string, any>;
+  startDate?: string | null;
+  endDate?: string | null;
+  weatherPayload: any;
+  mediaPayload: any;
   createdAt: Date;
+  updatedAt: Date;
 }
 
-const WeatherRequestSchema: Schema = new Schema(
+const WeatherRequestSchema = new Schema(
   {
-    queryRaw: { type: String, required: true, index: true },
-    queryType: { type: String, enum: ["city", "zip", "gps"], default: "city" },
-    startDate: { type: String, default: null },
-    endDate: { type: String, default: null },
-    weatherPayload: { type: Schema.Types.Mixed, default: {} },
-    mediaPayload: { type: Schema.Types.Mixed, default: {} },
-    createdAt: { type: Date, default: Date.now },
+    queryRaw: { type: String, required: true },
+    queryType: { type: String, enum: ["city", "zip", "gps"], required: true },
+    // ?? THE FIX: Tell the database to stop erasing the dates!
+    startDate: { type: String, required: false, default: null },
+    endDate: { type: String, required: false, default: null },
+    weatherPayload: { type: Schema.Types.Mixed, required: true },
+    mediaPayload: { type: Schema.Types.Mixed, required: false },
   },
-  { versionKey: false }
+  { timestamps: true }
 );
 
-export const WeatherRequest = mongoose.model<IWeatherRequest>(
-  "WeatherRequest",
-  WeatherRequestSchema
-);
+export const WeatherRequest = mongoose.model<IWeatherRequest>("WeatherRequest", WeatherRequestSchema);
