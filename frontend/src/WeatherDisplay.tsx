@@ -24,7 +24,6 @@ export default function WeatherDisplay({ currentWeather }: WeatherDisplayProps) 
   return (
     <Box sx={{ maxWidth: { xs: "100%", lg: "1120px" }, margin: { lg: "0 auto" }, fontSize: { lg: "1.1em" }, background: "linear-gradient(135deg, #1e3c72 0%, #2a5298 100%)", borderRadius: 4, overflow: "hidden", boxShadow: 6, p: { xs: 3, md: 5 }, color: "#fff" }}>
       
-      {/* 1. Location and Date with Icon */}
       <Box sx={{ width: "100%", mb: { xs: 3, md: 5 }, textAlign: "center" }}>
         <Box sx={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 1 }}>
           <LocationOnIcon sx={{ fontSize: { xs: 36, md: 48 }, color: "#38bdf8" }} />
@@ -37,7 +36,6 @@ export default function WeatherDisplay({ currentWeather }: WeatherDisplayProps) 
         </Typography>
       </Box>
 
-      {/* 2. Current Temp and Stats Split */}
       <Box sx={{ display: "flex", flexDirection: { xs: "column", md: "row" }, mb: { xs: 4, md: 6 } }}>
         <Box sx={{ width: { xs: "100%", md: "50%" }, display: "flex", alignItems: "center", justifyContent: { xs: "center", md: "flex-start" }, mb: { xs: 4, md: 0 } }}>
           <CloudIcon sx={{ fontSize: { xs: 80, md: 100 }, mr: 3, color: "#fff" }} />
