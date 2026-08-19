@@ -35,6 +35,7 @@ To see which libraries and packages need to be installed, please refer to the re
 3. Open your terminal in the root directory of the project.
 4. Run `docker compose up --build` to containerize and launch the application.
 5. Access the frontend UI at `http://localhost:5173` and the backend API at `http://localhost:8000/health`.
+6. create .env in backend file with YOUTUBE_API_KEY = .
 
 ## Demo Video :
 
