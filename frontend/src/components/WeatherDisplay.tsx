@@ -48,8 +48,6 @@ export default function WeatherDisplay({ currentWeather }: WeatherDisplayProps) 
           </Stack>
         </Box>
       </Box>
-
-      {/* 3. 5-Day Forecast Grid */}
       <Box>
         <Typography variant="h5" sx={{ mb: 3, fontWeight: 600 }}>Next 5 Days</Typography>
         <Box sx={{ display: "flex", flexDirection: { xs: "column", md: "row" }, gap: 2 }}>
